@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ticket support</title>
+  <desc id="desc">A support ticket with a headset, a conversation bubble and a completed check mark.</desc>
+  <defs>
+    <linearGradient id="paper" x1="80" y1="68" x2="240" y2="249" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#EFF6FF"/></linearGradient>
+    <linearGradient id="blue" x1="53" y1="86" x2="110" y2="177" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+  </defs>
+  <circle cx="160" cy="149" r="116" fill="#DBEAFE"/>
+  <circle cx="160" cy="149" r="91" stroke="white" stroke-width="2" stroke-dasharray="5 8"/>
+  <ellipse cx="162" cy="261" rx="102" ry="12" fill="#BFDBFE" opacity=".5"/>
+  <g transform="rotate(8 162 154)"><rect x="91" y="65" width="150" height="185" rx="18" fill="#93C5FD"/></g>
+  <path d="M94 58H213C223 58 231 66 231 76V113C216 113 216 137 231 137V224C231 234 223 242 213 242H94C84 242 76 234 76 224V137C91 137 91 113 76 113V76C76 66 84 58 94 58Z" fill="url(#paper)" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="100" y="80" width="75" height="9" rx="4.5" fill="#2563EB"/>
+  <rect x="100" y="98" width="48" height="5" rx="2.5" fill="#93C5FD"/>
+  <path d="M96 125H211" stroke="#BFDBFE" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="100" y="149" width="15" height="15" rx="4" fill="#DBEAFE"/>
+  <path d="M104 156L107 159L112 153" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="153" width="69" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="100" y="177" width="15" height="15" rx="4" fill="#DBEAFE"/>
+  <path d="M104 184L107 187L112 181" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="181" width="53" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="100" y="210" width="62" height="12" rx="6" fill="#DCFCE7"/>
+  <circle cx="109" cy="216" r="3" fill="#22C55E"/>
+  <path d="M119 216H151" stroke="#86EFAC" stroke-width="3" stroke-linecap="round"/>
+  <rect x="30" y="92" width="73" height="75" rx="21" fill="url(#blue)"/>
+  <path d="M47 132V124C47 113 55 105 66 105C77 105 85 113 85 124V137C85 145 80 149 72 149" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <rect x="44" y="124" width="9" height="18" rx="4.5" fill="white"/>
+  <rect x="79" y="124" width="9" height="18" rx="4.5" fill="white"/>
+  <rect x="64" y="146" width="11" height="6" rx="3" fill="white"/>
+  <path d="M217 42H266C275 42 282 49 282 58V79C282 88 275 95 266 95H245L231 106V95H217C208 95 201 88 201 79V58C201 49 208 42 217 42Z" fill="white" stroke="#BFDBFE" stroke-width="2"/>
+  <circle cx="223" cy="69" r="4" fill="#60A5FA"/><circle cx="242" cy="69" r="4" fill="#60A5FA"/><circle cx="261" cy="69" r="4" fill="#60A5FA"/>
+  <circle cx="237" cy="215" r="33" fill="#2563EB" stroke="#EFF6FF" stroke-width="7"/>
+  <path d="M224 215L233 224L250 206" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 208V220M42 214H54M271 146V158M265 152H277" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="99" cy="38" r="4" fill="#93C5FD"/><circle cx="281" cy="187" r="3" fill="#93C5FD"/>
+</svg>
