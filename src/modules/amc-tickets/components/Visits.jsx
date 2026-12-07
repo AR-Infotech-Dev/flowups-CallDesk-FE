@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { useEffect, useState } from "react";
 import { CalendarPlus, CheckCircle2, Clock, MapPin, X } from "lucide-react";
 import { toast } from "react-toastify";
@@ -234,6 +235,8 @@ function Visits({ amcticket = {}, amcticket_id }) {
       </div>
 
       <FlyoutPanel
+        panelClassName="module-illustrated-flyout"
+        illustration={<ModuleFlyoutIllustration moduleKey="visits" />}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title="Schedule Visit"

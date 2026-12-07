@@ -225,8 +225,6 @@ export const companySettingSchema = {
         columns: 3,
         fields: [
           { name: "quotation_terms", plain_text: false, required: true, label: "Terms and conditions", type: "editor", placeholder: "Provide terms and condition...", gridSpan: 12 },
-
-
           {
             name: "authority_sign",
             label: "Authority Sign",

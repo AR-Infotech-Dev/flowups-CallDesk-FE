@@ -6,6 +6,7 @@ import { API_BASE_URL } from '@api/config';
 import { Check } from 'lucide-react';
 import DefaultLabel from './DefaultLabel';
 import ValidationError from './ValidationError';
+import { getInputClasses } from './input.styles';
 const cacheStore = new Map();
 function StatusIndicator({ status }) {
   return (
@@ -476,7 +477,7 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-1">
+    <div className="relative flex min-w-0 flex-col gap-1">
       {(field.label || label) && (
         <DefaultLabel label={field.label || label} required={field.required} />
       )}
@@ -484,7 +485,7 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
         {multi ? (
           <div onClick={() => { if (!isLocked) { setShowDropdown(true); inputRef.current?.focus(); } }}
             aria-disabled={isLocked}
-            className={`flex min-h-[34px] w-full flex-wrap gap-1 rounded border bg-gray-100 px-3 py-1.5 text-sm transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-purple-100 ${isLocked ? "cursor-not-allowed opacity-70" : ""} ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}>
+            className={`${getInputClasses(error, { focusWithin: true })} flex flex-wrap gap-1 ${isLocked ? "cursor-not-allowed bg-slate-50 text-slate-400" : ""}`}>
             {internalValue.map((v, i) => (
               <span key={i} className="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-sm">
                 {v.label}
@@ -507,7 +508,8 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
                   onObjectSelect?.({});
                 }
               }}
-              className="border-gray-50 text-gray-600 bg-gray-200 min-w-[120px] flex-grow border-none bg-transparent text-sm outline-none focus:outline-none"
+              className="w-24 min-w-0 flex-1 border-none bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed disabled:text-slate-400"
+              aria-invalid={error ? true : undefined}
               value={inputValue}
               onChange={(e) => !isLocked && setInputValue(e.target.value)}
               disabled={isLocked}
@@ -529,7 +531,8 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
               placeholder={placeholder}
               disabled={isLocked}
               readOnly={isLocked}
-              className={`w-full rounded border border-gray-50 text-gray-600 bg-gray-100 px-3 py-1.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}
+              className={`${getInputClasses(error)} pr-10`}
+              aria-invalid={error ? true : undefined}
             />
             {internalValue && !isLocked && (
               <button type="button" onClick={handleClear}

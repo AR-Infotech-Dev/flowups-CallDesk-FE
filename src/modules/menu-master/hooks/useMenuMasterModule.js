@@ -13,6 +13,8 @@ import {
 } from "../data/menuMaster.slice";
 import { getMenuIdentifier } from "../utils/menuMaster.utils";
 import { confirmDelete } from "@utils/confirmDelete";
+import { getMenus as getNavigationMenus } from "../../../auth/data/auth.service";
+import { saveMenuList } from "../../../auth/utils/authStorage";
 
 export const useMenuMasterModule = ({ filterState }) => {
   const dispatch = useAppDispatch();
@@ -28,6 +30,14 @@ export const useMenuMasterModule = ({ filterState }) => {
 
     if (fetchMenus.rejected.match(action)) {
       toast.error(action.payload || "Error while fetching menus");
+    }
+    if (fetchMenus.fulfilled.match(action)) {
+      try {
+        const navigation = await getNavigationMenus();
+        if (navigation.success) saveMenuList(navigation.data || []);
+      } catch {
+        // Keep the current sidebar if its refresh fails.
+      }
     }
   };
 
@@ -57,6 +67,7 @@ export const useMenuMasterModule = ({ filterState }) => {
   };
 
   const handleSaveSequence = async () => {
+    if (savingSequence || loading || deleting || filterState.searchText || filterState.filters?.length) return;
     const action = await dispatch(saveMenuSequence(menuList));
 
     if (saveMenuSequence.fulfilled.match(action)) {

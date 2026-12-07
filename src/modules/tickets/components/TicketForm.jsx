@@ -13,6 +13,7 @@ import Visits from "./Visits";
 import WorkLogs from "./WorkLogs";
 import { findCustomerContactByMobile, normalizeMobileNumber } from "../utils/ticketForm.utils";
 import Ratings from "@/components/ui/Ratings";
+import TicketFlyoutIllustration from "./TicketFlyoutIllustration";
 const TAB_ITEMS = [
   ["client", "Client History", BriefcaseBusiness],
   ["comments", "Comments", MessageSquareText],
@@ -187,6 +188,8 @@ function TicketForm({ isOpen, onClose, selectedTicket, onAfterSave, menu_id }) {
     <>
       <FlyoutPanel
         isOpen={isOpen}
+        panelClassName="ticket-illustrated-flyout"
+        illustration={<TicketFlyoutIllustration />}
         loading={fetchingTicket}
         onClose={handleClose}
         title={selectedTicket ? "Edit Ticket" : "Create Ticket"}
@@ -213,7 +216,7 @@ function TicketForm({ isOpen, onClose, selectedTicket, onAfterSave, menu_id }) {
             <ActionButton
               className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
               disabled={loading || fetchingTicket}
-              variant="flyoutSecondary"
+              variant="flyoutPrimary"
               onClick={handleSave}
             >
               {loading || fetchingTicket ? <Spinner /> : null} Save

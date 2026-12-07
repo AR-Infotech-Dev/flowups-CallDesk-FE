@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { useEffect, useMemo, useState } from "react";
 import { AlarmClock, Clock, Hourglass, Play, Square, Timer, X } from "lucide-react";
 import { toast } from "react-toastify";
@@ -265,6 +266,8 @@ function WorkLogs({ ticket = {}, ticket_id, onAfterSave }) {
       </div>
 
       <FlyoutPanel
+        panelClassName="module-illustrated-flyout"
+        illustration={<ModuleFlyoutIllustration moduleKey="workLogs" />}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title="End Work"

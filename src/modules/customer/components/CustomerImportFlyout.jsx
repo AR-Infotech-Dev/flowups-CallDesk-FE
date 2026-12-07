@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { useMemo, useRef, useState } from "react";
 import { Download, FileSpreadsheet, Upload, X } from "lucide-react";
 import { toast } from "react-toastify";
@@ -115,6 +116,8 @@ function CustomerImportFlyout({ isOpen, onClose, onImported }) {
 
   return (
     <FlyoutPanel
+        panelClassName="module-illustrated-flyout"
+        illustration={<ModuleFlyoutIllustration moduleKey="customerImport" />}
       isOpen={isOpen}
       onClose={handleClose}
       title="Import Customer Data"

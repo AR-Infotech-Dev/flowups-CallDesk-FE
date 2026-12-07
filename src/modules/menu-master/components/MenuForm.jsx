@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { X } from "lucide-react";
 import FlyoutPanel from "../../../components/ui/FlyoutPanel";
 import ActionButton from "../../../components/ui/ActionButton";
@@ -21,11 +22,12 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
 
   return (
     <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="menus" />}
       isOpen={isOpen}
       loading={fetchingMenu}
       onClose={handleClose}
       title={selectedMenu ? "Edit Menu" : "Create Menu"}
-      panelClassName="!w-[540px] max-w-full"
+      panelClassName="module-illustrated-compact"
       closeButton={
         <button className="flyout-close" onClick={handleClose}>
           <X size={18} />
@@ -33,7 +35,7 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
       }
       footer={
         <ActionButton
-          disabled={loading}
+          disabled={loading || fetchingMenu}
           variant="flyoutPrimary"
           onClick={handleSave}
         >

@@ -1,12 +1,14 @@
 import React from 'react'
 import DefaultLabel from './DefaultLabel'
+import ValidationError from './ValidationError';
+import { getInputClasses } from './input.styles';
 
-function TextArea({field , value , onChange,className}) {
+function TextArea({field , value , onChange,className = '', error}) {
     const isDisabled = Boolean(field.disabled);
     const isReadOnly = Boolean(field.readOnly);
 
     return (
-        <div className="flex flex-col gap-1">
+        <div className="relative flex min-w-0 flex-col gap-1">
             <DefaultLabel label={field.label} required={field.required} />
             <textarea
                 name={field.name}
@@ -16,8 +18,10 @@ function TextArea({field , value , onChange,className}) {
                 placeholder={field.placeholder}
                 disabled={isDisabled}
                 readOnly={isReadOnly}
-                className={`rounded border border-slate-50 bg-gray-100 px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 read-only:cursor-default ${className}`}
+                className={`${getInputClasses(error)} resize-y ${className}`}
+                aria-invalid={error ? true : undefined}
             />
+            {error && <ValidationError error={error} />}
         </div>
     )
 }

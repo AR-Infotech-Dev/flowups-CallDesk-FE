@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { X } from "lucide-react";
 import DynamicModuleForm from "@components/ui/DynamicModuleForm";
 import ActionButton from "@components/ui/ActionButton";
@@ -21,11 +22,12 @@ function SubscriptionForm({ isOpen, onClose, selectedSubscription, onAfterSave, 
 
 
   return (
-    <FlyoutPanel loading={fetchingSubscription}
+    <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="subscriptions" />} loading={fetchingSubscription}
       isOpen={isOpen}
       onClose={handleClose}
       title={selectedSubscription ? "Edit Subscription" : "Create Subscription"}
-      panelClassName="!w-[640px] max-w-full"
+      panelClassName="module-illustrated-standard"
       closeButton={
         <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
           <X size={18} />

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { getMenuDetails, saveMenu } from "../data/menuMaster.service";
 import { menuMasterSchema } from "../data/module.schema";
-import { getMenuIdentifier, normalizeMenuData } from "../utils/menuMaster.utils";
+import { buildMenuPayload, getMenuIdentifier, normalizeMenuData } from "../utils/menuMaster.utils";
 
 export const useMenuForm = ({ isOpen, onClose, selectedMenu, onAfterSave }) => {
   const [loading, setLoading] = useState(false);
@@ -65,7 +65,7 @@ export const useMenuForm = ({ isOpen, onClose, selectedMenu, onAfterSave }) => {
       setLoading(true);
       setErrors({});
 
-      const res = await saveMenu({ mode, menuId, payload: formData });
+      const res = await saveMenu({ mode, menuId, payload: buildMenuPayload(formData) });
 
       if (res.success) {
         toast.success(res?.message || `Menu ${mode === "create" ? "created" : "updated"} successfully`);

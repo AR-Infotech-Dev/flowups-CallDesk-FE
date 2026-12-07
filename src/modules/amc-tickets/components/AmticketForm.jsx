@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { BriefcaseBusiness, Clock3, History, MessageSquareText, Route, UserPlus, X } from "lucide-react";
 import FlyoutPanel from "@components/ui/FlyoutPanel";
 import ActionButton from "@components/ui/ActionButton";
@@ -167,7 +168,9 @@ function AmcticketForm({ isOpen, onClose, selectedAmcticket, onAfterSave, menu_i
 
   return (
     <>
-      <FlyoutPanel loading={fetchingAmcticket}
+      <FlyoutPanel
+        panelClassName="module-illustrated-ticket"
+        illustration={<ModuleFlyoutIllustration moduleKey="amc" />} loading={fetchingAmcticket}
         isOpen={isOpen}
         onClose={handleClose}
         title={selectedAmcticket ? "Edit ticket" : "Create ticket"}

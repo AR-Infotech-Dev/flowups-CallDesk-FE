@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 ﻿import { useMemo } from "react";
 import { X } from "lucide-react";
 import DynamicModuleForm from "@components/ui/DynamicModuleForm";
@@ -35,7 +36,8 @@ function QuotationForm({ isOpen, onClose, selectedQuotation, onAfterSave, menu_i
 
   return (
     <>
-      <FlyoutPanel loading={form.fetchingQuotation}
+      <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="quotations" />} loading={form.fetchingQuotation}
         isOpen={isOpen}
         onClose={form.handleClose}
         title={selectedQuotation ? `Edit Quotation ${selectedQuotation.quotation_no || ""}` : "Create Quotation"}

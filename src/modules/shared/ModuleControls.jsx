@@ -11,6 +11,7 @@ import {
 import ActionButton from "../../components/ui/ActionButton";
 import Spinner from "../../components/ui/Spinner";
 import { confirmDelete } from "@utils/confirmDelete";
+import { useModuleColumnControls } from "./ModuleColumnControlsContext";
 function ModuleControls({
   loading,
   onCreate,
@@ -29,10 +30,12 @@ function ModuleControls({
   canCreate = true,
   canDelete = true
 }) {
+  const columnControls = useModuleColumnControls();
   return (
     <div className="module-controls">
       {showTraditional && (
         <div className="module-header-actions">
+          <span className="module-column-controls" ref={columnControls?.setColumnControlsHost} />
           {canCreate && (
             <ActionButton variant="primary" onClick={onCreate}>
               <CirclePlus size={16} />
@@ -66,6 +69,7 @@ function ModuleControls({
         </div>
 
         <div className="module-toolbar-right">
+          {!showTraditional && <span className="module-column-controls" ref={columnControls?.setColumnControlsHost} />}
           {showTraditional &&
             <>
               {/* Delete button is shown only when delete permission exists and rows are selected. */}

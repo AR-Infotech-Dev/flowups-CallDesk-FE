@@ -1,4 +1,8 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { Columns3 } from "lucide-react";
+import ActionButton from "../ui/ActionButton";
+import { useModuleColumnControls } from "../../modules/shared/ModuleColumnControlsContext";
 import TableHeader from "./TableHeader";
 import TableSkeleton from "./TableSkeleton";
 import NoTableData from "./NoTableData";
@@ -126,6 +130,7 @@ function ResizableTable({
 }) {
   
   const { authSession } = useAuth();
+  const columnControls = useModuleColumnControls();
   const user = authSession?.user;
   const [columnWidths, setColumnWidths] = useState(() => getStoredWidths(storageKey));
   const [visibleColumnKeys, setVisibleColumnKeys] = useState(() => {
@@ -136,6 +141,10 @@ function ResizableTable({
   const [isColumnMenuOpen, setIsColumnMenuOpen] = useState(false);
   const handleEditRow = onEditRow || editRow;
   const shouldShowActions = showActions ?? Boolean(handleEditRow || onDeleteRow || rowActions.length || renderActions);
+  const permittedColumns = useMemo(
+    () => columns.filter((column) => column.checkbox || column.className === "icon-col" || column.isAlwaysVisible || hasFieldVisiblePermission({ menuId, field: column, user })),
+    [columns, menuId, user]
+  );
 
   useEffect(() => {
     if (!storageKey) {
@@ -246,12 +255,20 @@ function ResizableTable({
       [key]: nextWidth,
     }));
   };
+  const columnControlsButton = (
+    <ActionButton type="button" title="Manage Columns" aria-label="Manage Columns" aria-expanded={isColumnMenuOpen} aria-haspopup="dialog" onClick={() => setIsColumnMenuOpen(true)}>
+      <Columns3 size={16} />
+    </ActionButton>
+  );
   return (
     <div className="table-card">
+      {columnControls?.columnControlsHost
+        ? createPortal(columnControlsButton, columnControls.columnControlsHost)
+        : !columnControls && <div className="table-column-controls">{columnControlsButton}</div>}
       <ColumnArranger
         setIsColumnMenuOpen={setIsColumnMenuOpen}
         isColumnMenuOpen={isColumnMenuOpen}
-        columns={columns}
+        columns={permittedColumns}
         visibleColumnKeys={visibleColumnKeys}
         onApplyColumnKeys={handleApplyColumnKeys}
       />
@@ -259,7 +276,6 @@ function ResizableTable({
       <div className="table-scroll-x">
         <table style={{ width: "100%", minWidth: "100%" }}>
           <TableHeader
-            setIsColumnMenuOpen={setIsColumnMenuOpen}
             columns={resolvedColumns}
             onResize={handleResize}
             sortConfig={sortConfig}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, Building2, CalendarDays, CheckCircle2, Ticket, UserCheck, Users } from "lucide-react";
+import { Activity, AlarmClock, Building2, CalendarClock, CalendarDays, CheckCircle2, ShieldAlert, ShieldCheck, ShieldX, Ticket, UserCheck, Users } from "lucide-react";
 import { emptyDashboardData } from "../data/module.schema";
 import { getDashboard } from "../data/dashboard.service";
 import { getRoleLabel, isAdminRole } from "../utils/dashboard.utils";
@@ -8,13 +8,17 @@ const statIconMap = {
   customers: Users,
   tickets: Ticket,
   followups: CalendarDays,
+  quotationFollowups: CalendarClock,
   users: UserCheck,
   companies: Building2,
   sla: Activity,
+  amcActive: ShieldCheck,
+  amcExpiring: ShieldAlert,
+  amcExpired: ShieldX,
   myOpen: Ticket,
   myFollowups: CalendarDays,
   closed: CheckCircle2,
-  overdue: AlertTriangle,
+  overdue: AlarmClock,
 };
 
 export const useDashboardData = ({ roleSlug = "user" } = {}) => {
@@ -69,6 +73,8 @@ export const useDashboardData = ({ roleSlug = "user" } = {}) => {
         value: stat.value ?? 0,
         delta: stat.delta || "0",
         tone: stat.tone || "blue",
+        series: Array.isArray(stat.series) ? stat.series.map((value) => Number(value) || 0) : [],
+        change: typeof stat.change === "number" && Number.isFinite(stat.change) ? stat.change : 0,
       })),
       ticketStatus: dashboardData.charts?.ticketStatus || [],
       trend: dashboardData.charts?.ticketTrend || [],

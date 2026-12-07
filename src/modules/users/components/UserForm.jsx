@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { X } from "lucide-react";
 import DynamicModuleForm from "@components/ui/DynamicModuleForm";
 import ActionButton from "@components/ui/ActionButton";
@@ -22,11 +23,12 @@ function UserForm({ isOpen, onClose, selectedUser, onAfterSave, menu_id }) {
 
   return (
     <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="users" />}
       isOpen={isOpen}
       loading={fetchingUser}
       onClose={handleClose}
       title={selectedUser ? "Edit User" : "Create User"}
-      panelClassName="!w-[640px] max-w-full"
+      panelClassName="module-illustrated-standard"
       closeButton={
         <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
           <X size={18} />

@@ -7,26 +7,21 @@ import DynamicFilter from "../../components/dynamic-filter";
 import ActionButton from "../../components/ui/ActionButton";
 import Spinner from "../../components/ui/Spinner";
 import useMenuPermissions from "@auth/utils/useMenuPermissions";
-
 import MenuForm from "./components/MenuForm";
 import MenuList from "./components/MenuList";
 import { menuMasterSchema } from "./data/module.schema";
 import { useMenuMasterFilters } from "./hooks/useMenuMasterFilters";
 import { useMenuMasterModule } from "./hooks/useMenuMasterModule";
+import { useLocation } from "react-router-dom";
 
 function MenuMasterModulePage({ menu_id }) {
+  const menuName = useLocation().pathname;
   const resolvedMenuID = menu_id || menuMasterSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedMenu, setSelectedMenu] = useState(null);
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
-
-  const {
-    filterState,
-    setSearchText,
-    applyFilterPayload,
-    clearFilters,
-  } = useModuleFilters("menu-master");
-
+  const { filterState, setSearchText, applyFilterPayload, clearFilters } =
+    useModuleFilters("menu-master");
   const {
     menuList,
     loading,
@@ -38,7 +33,6 @@ function MenuMasterModulePage({ menu_id }) {
     handleSortChange,
     handleSaveSequence,
   } = useMenuMasterModule({ filterState });
-
   const { resolvedFilterFields } = useMenuMasterFilters({ resolvedMenuID });
 
   useEffect(() => {
@@ -88,15 +82,19 @@ function MenuMasterModulePage({ menu_id }) {
                 savedFilters={menuMasterSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
           >
             {sequenceDirty && (
-              <ActionButton variant="primary" disabled={savingSequence} onClick={handleSaveSequence}>
+              <ActionButton
+                variant="primary"
+                disabled={savingSequence}
+                onClick={handleSaveSequence}
+              >
                 {savingSequence ? <Spinner /> : null}
                 Save Sequence
               </ActionButton>
@@ -109,7 +107,13 @@ function MenuMasterModulePage({ menu_id }) {
             rows={menuList}
             canEdit={permissions.canEdit}
             canDelete={permissions.canDelete}
-            canSort={permissions.canEdit}
+            canSort={
+              permissions.canEdit &&
+              !savingSequence &&
+              !deleting &&
+              !filterState.searchText &&
+              !filterState.filters?.length
+            }
             onEdit={openEditFlyout}
             onDelete={handleDeleteMenu}
             onConfigure={openEditFlyout}

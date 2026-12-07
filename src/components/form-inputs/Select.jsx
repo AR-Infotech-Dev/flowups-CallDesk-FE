@@ -1,8 +1,10 @@
 import React from 'react';
 import DefaultLabel from './DefaultLabel';
+import ValidationError from './ValidationError';
+import { getInputClasses } from './input.styles';
 
 
-const Select = ({ field, value, onChange, className = '', ...rest }) => {
+const Select = ({ field, value, onChange, className = '', error, ...rest }) => {
   const isLocked = Boolean(field.disabled || field.readOnly);
   const options = Array.isArray(field.options) ? field.options : [];
   const isMulti = Boolean(field.multi || field.multiple);
@@ -23,7 +25,7 @@ const Select = ({ field, value, onChange, className = '', ...rest }) => {
   };
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="relative flex min-w-0 flex-col gap-1">
       <DefaultLabel label={field.label} required={field.required} />
       <select
         name={field.name}
@@ -32,7 +34,8 @@ const Select = ({ field, value, onChange, className = '', ...rest }) => {
         disabled={isLocked}
         multiple={isMulti}
         size={isMulti ? Math.min(Math.max(options.length, 2), 5) : undefined}
-        className={`border border-gray-50 text-gray-600 bg-gray-100 px-3 py-1.5 rounded text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${className}`}
+        className={`${getInputClasses(error)} ${className}`}
+        aria-invalid={error ? true : undefined}
         {...rest}
       >
         {!isMulti && <option value="">{field.placeholder || `Select ${field.label}`}</option>}
@@ -42,6 +45,7 @@ const Select = ({ field, value, onChange, className = '', ...rest }) => {
           </option>
         ))}
       </select>
+      {error && <ValidationError error={error} />}
     </div>
   );
 };
