@@ -187,7 +187,7 @@ function CompanySetting({ selectedCompany, onAfterSave, menu_id, loggedInCompany
                                 </div>
                                 <ActionButton disabled={loading || fetchingCompany || testingConnection} variant="flyoutSecondary" onClick={handleTestEmailConnection} > {testingConnection} Test Email Connection </ActionButton>
                                 {formData.own_db_enabled === "yes" && (<ActionButton disabled={loading || fetchingCompany || testingConnection} variant="flyoutSecondary" onClick={handleTestDBConnection} > {testingConnection} Test DB Connection </ActionButton>)}
-                                <ActionButton className={loading ? "cursor-not-allowed bg-purple-200" : ""} disabled={loading || fetchingCompany} variant="primary" onClick={handleSave} > {loading} Save Changes </ActionButton>
+                                <ActionButton className={loading ? "cursor-not-allowed bg-purple-200" : ""} disabled={loading || fetchingCompany} variant="flyoutPrimary" onClick={handleSave} > {loading} Save Changes </ActionButton>
                             </div>
                         </>
                     )}

@@ -7,7 +7,7 @@ const EMPTY_STATS = [
 
 export function DashboardStats({ stats = [] }) {
   return (
-    <section className="dashboard-stat-grid" aria-label="Dashboard summary">
+    <section className="dashboard-stats-row" aria-label="Dashboard summary">
       {(stats.length ? stats : EMPTY_STATS).map((stat) => (
         <StatCard key={stat.key} stat={stat} />
       ))}

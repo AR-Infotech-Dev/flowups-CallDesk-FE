@@ -1,4 +1,5 @@
 import { Circle, Plus, Trash2 } from "lucide-react";
+import { getInputClasses } from "@formInputs/input.styles";
 
 
 const CONTACT_FIELDS = [
@@ -95,10 +96,8 @@ function CustomerContactsEditor({
                             onUpdateContactRow(index, field.key, event.target.value)
                           }
                           aria-label={field.label}
-                          className={`w-full rounded border px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 ${fieldError
-                              ? "border-red-200 bg-red-50 focus:ring-red-100"
-                              : "border-gray-50 bg-gray-100 focus:ring-purple-100"
-                            }`}
+                          className={getInputClasses(fieldError)}
+                          aria-invalid={fieldError ? true : undefined}
                         >
                           <option value="">{field.placeholder}</option>
 
@@ -117,10 +116,8 @@ function CustomerContactsEditor({
                           }
                           placeholder={field.placeholder}
                           aria-label={field.label}
-                          className={`w-full rounded border px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 ${fieldError
-                              ? "border-red-200 bg-red-50 focus:ring-red-100"
-                              : "border-gray-50 bg-gray-100 focus:ring-purple-100"
-                            }`}
+                          className={getInputClasses(fieldError)}
+                          aria-invalid={fieldError ? true : undefined}
                         />
                       )}
 

@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { X } from "lucide-react";
 import FlyoutPanel from "@components/ui/FlyoutPanel";
 import ActionButton from "@components/ui/ActionButton";
@@ -13,11 +14,12 @@ function LeadForm({ isOpen, onClose, selectedLead, initialValues = EMPTY_INITIAL
 
 
   return (
-    <FlyoutPanel loading={form.fetchingLead}
+    <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="leads" />} loading={form.fetchingLead}
       isOpen={isOpen}
       onClose={form.handleClose}
       title={selectedLead ? "Edit Lead" : "Create Lead"}
-      panelClassName="!w-[720px] max-w-full"
+      panelClassName="module-illustrated-wide"
       closeButton={<button className="flyout-close" onClick={form.handleClose} aria-label="Close panel"><X size={18} /></button>}
       footer={<div className="flex w-full justify-end gap-3">
         <ActionButton disabled={form.loading} variant="flyoutSecondary" onClick={form.handleClose}>Cancel</ActionButton>

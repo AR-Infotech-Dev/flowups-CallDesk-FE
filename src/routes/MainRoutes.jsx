@@ -10,6 +10,7 @@ import FlowupSLoader from "../components/ui/FlowupsLoader";
 
 const AppLayout = lazy(() => import("@layouts/AppLayout"));
 const Dashboard = lazy(() => import("@modules/dashboard/Dashboard"));
+const Dashboard2 = lazy(() => import("@modules/dashboard-2/Dashboard2"));
 const UsersModulePage = lazy(() => import("@modules/users/UsersModulePage"));
 const SubscriptionModulePage = lazy(() => import("@/modules/subscription-plans/SubscriptionsModulePage"));
 const TicketsModulePage = lazy(() => import("@modules/tickets/TicketsModulePage"));
@@ -47,6 +48,7 @@ const withPermission = (menuId, element) => (
 // The route path and menu_id still come from the API menu list.
 const menuRouteComponents = {
   "/dashboard": Dashboard,
+  "/dashboard-2": Dashboard2,
   "/users": UsersModulePage,
   "/tickets": TicketsModulePage,
   "/menus": MenuMasterModulePage,

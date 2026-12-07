@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import FlyoutPanel from "../../../components/ui/FlyoutPanel";
 import { ShieldCheck, X } from "lucide-react";
 import ActionButton from "../../../components/ui/ActionButton";
@@ -18,12 +19,13 @@ function ConfigureFeilds({
   const allEditable = hasFields && fields.every((field) => Boolean(field.editable));
 
   return (
-    <FlyoutPanel loading={loadingAdvancedFields}
+    <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="permissions" />} loading={loadingAdvancedFields}
       isOpen={Boolean(isOpen)}
       onClose={onClose}
       title={title}
       subtitle={subtitle}
-      panelClassName="!w-[400px] max-w-full"
+      panelClassName="module-illustrated-access"
       closeButton={
         <button className="flyout-close" onClick={onClose} aria-label="Close panel">
           <X size={18} />

@@ -1,5 +1,6 @@
 import { getStoredMenuList, getStoredPermissions } from "./authStorage";
 import { getMenus, getPermissions } from "../data/auth.service";
+import { buildMenuTree } from "../../utils/menuTree";
 
 let menuListRequest = null;
 let menuListForbidden = false;
@@ -240,18 +241,13 @@ export const canViewMenu = (menu = {}, permissions = getStoredPermissions(), use
   return toBoolean(permission.view ?? permission.can_view);
 };
 
-export const buildAllowedMenuTree = (menus = [], permissions = getStoredPermissions(), user = {}) =>
-  menus
-    .map((menu) => {
-      const children = menu?.subMenu || menu?.submenu || menu?.children || [];
-      const allowedChildren = children.filter((child) => canViewMenu(child, permissions, user));
-      const parentAllowed = canViewMenu(menu, permissions, user);
-
-      if (!parentAllowed && allowedChildren.length === 0) return null;
-
-      return {
-        ...menu,
-        subMenu: allowedChildren,
-      };
-    })
-    .filter(Boolean);
+export const buildAllowedMenuTree = (menus = [], permissions = getStoredPermissions(), user = {}) => {
+  const filterMenus = (rows) => rows.map((menu) => {
+    const allowedChildren = filterMenus(menu.subMenu || []);
+    // Preserve Flowups permissions: a visible child can show its ancestor group
+    // without requiring any additional permission on that parent.
+    if (!canViewMenu(menu, permissions, user) && !allowedChildren.length) return null;
+    return { ...menu, subMenu: allowedChildren };
+  }).filter(Boolean);
+  return filterMenus(buildMenuTree(menus));
+};

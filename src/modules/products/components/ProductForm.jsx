@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { X } from "lucide-react";
 import FlyoutPanel from "@components/ui/FlyoutPanel";
 import ActionButton from "@components/ui/ActionButton";
@@ -20,7 +21,8 @@ function ProductForm({ isOpen, onClose, selectedProduct, onAfterSave, menu_id })
 
 
   return (
-    <FlyoutPanel loading={fetchingProduct}
+    <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="products" />} loading={fetchingProduct}
       isOpen={isOpen}
       onClose={handleClose}
       title={selectedProduct ? "Edit Product" : "Create Product"}
@@ -37,14 +39,14 @@ function ProductForm({ isOpen, onClose, selectedProduct, onAfterSave, menu_id })
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingProduct}
-            variant="flyoutSecondary"
+            variant="flyoutPrimary"
             onClick={handleSave}
           >
             {loading || fetchingProduct ? <Spinner /> : null} Save
           </ActionButton>
         </div>
       }
-      panelClassName="!w-[540px]"
+      panelClassName="module-illustrated-compact"
     >
       <div className="flyout-form-shell">
         <div className="ws-main-container">

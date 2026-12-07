@@ -1,5 +1,5 @@
 .quotation-flyout {
-  width: min(1120px, calc(100vw - 315px)) !important
+  width: min(1140px, calc(100vw - 16px)) !important
 }
 
 .quotation-footer-actions {
@@ -269,7 +269,7 @@
 }
 
 .quotation-preview-flyout {
-  width: min(1180px, calc(100vw - 280px)) !important;
+  width: min(1140px, calc(100vw - 16px)) !important;
 }
 
 .quotation-preview-layout {

@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { useLoader } from "../context/LoaderContext";
 
 function LoadingBar() {
-  const { isLoading } = useLoader();
+  const { isLoading, isFlyoutOpen } = useLoader();
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const active = useRef(false);
 
   useEffect(() => {
+    if (isFlyoutOpen) {
+      active.current = false;
+      setVisible(false);
+      setProgress(0);
+      return;
+    }
     if (isLoading) {
       active.current = true;
       setVisible(true);
@@ -27,14 +33,16 @@ function LoadingBar() {
       setProgress(0);
     }, 400);
     return () => window.clearTimeout(timeout);
-  }, [isLoading]);
+  }, [isLoading, isFlyoutOpen]);
+
+  const showProgress = visible && !isFlyoutOpen;
 
   return (
     <div
-      className={`global-loading-bar api-progress-bar${visible ? " is-visible" : ""}`}
-      role={visible ? "progressbar" : undefined}
-      aria-label={visible ? (isLoading ? "Loading data" : "Request finished") : undefined}
-      aria-hidden={!visible}
+      className={`global-loading-bar api-progress-bar${showProgress ? " is-visible" : ""}`}
+      role={showProgress ? "progressbar" : undefined}
+      aria-label={showProgress ? (isLoading ? "Loading data" : "Request finished") : undefined}
+      aria-hidden={!showProgress}
     >
       <div
         className="api-progress-fill"

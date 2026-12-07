@@ -1,3 +1,4 @@
+import ModuleFlyoutIllustration from "@components/ui/ModuleFlyoutIllustration";
 import { useRef } from "react";
 import { ImagePlus, Upload, X } from "lucide-react";
 
@@ -36,11 +37,12 @@ function CompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave, menu
 
   return (
     <FlyoutPanel
+        illustration={<ModuleFlyoutIllustration moduleKey="companies" />}
       isOpen={isOpen}
       loading={fetchingCompany}
       onClose={handleClose}
       title={selectedCompany ? "Edit Company" : "Create Company"}
-      panelClassName="!w-[640px] max-w-full"
+      panelClassName="module-illustrated-standard"
       subtitle={
         <>
           <div className="flex gap-2">
@@ -74,7 +76,7 @@ function CompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave, menu
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingCompany}
-            variant="flyoutSecondary"
+            variant='flyoutPrimary'
             onClick={handleSave}
           >
             {loading || fetchingCompany ? <Spinner /> : null} Save

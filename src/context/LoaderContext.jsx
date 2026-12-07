@@ -1,17 +1,20 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { hideGlobalLoader, showGlobalLoader, subscribeLoader } from "./loaderStore";
+import { hideGlobalLoader, showGlobalLoader, subscribeLoader, subscribeOpenFlyouts } from "./loaderStore";
 
 const LoaderContext = createContext(null);
 
 export function LoaderProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
+  const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
 
   useEffect(() => subscribeLoader(setIsLoading), []);
+  useEffect(() => subscribeOpenFlyouts(setIsFlyoutOpen), []);
 
   return (
     <LoaderContext.Provider
       value={{
         isLoading,
+        isFlyoutOpen,
         showLoader: showGlobalLoader,
         hideLoader: hideGlobalLoader,
       }}

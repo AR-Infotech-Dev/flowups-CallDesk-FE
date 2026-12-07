@@ -1,4 +1,5 @@
 import ActionButton from "../../components/ui/ActionButton";
+import { ModuleColumnControlsProvider } from "./ModuleColumnControlsContext";
 
 function ModulePageLayout({
   title,
@@ -11,6 +12,7 @@ function ModulePageLayout({
   classNames=""
 }) {
   return (
+    <ModuleColumnControlsProvider>
     <section className="module-page">
       <div className="module-controls-card">
         <div className={`module-page-header ${classNames}`}>
@@ -27,6 +29,7 @@ function ModulePageLayout({
       {table ? <div className="module-table-panel">{table}</div> : null} 
       {footer ? <div className="module-table-footer">{footer}</div> : null}
     </section>
+    </ModuleColumnControlsProvider>
   );
 }
 

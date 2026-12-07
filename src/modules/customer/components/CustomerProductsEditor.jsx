@@ -1,5 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
 import { normalizeAddOns } from "../utils/customer.utils";
+import { getInputClasses } from "@formInputs/input.styles";
 
 function CustomerProductsEditor({ productRows, productOptions, loadingProducts, onAddProductRow, onUpdateProductRow, onRemoveProductRow, onAddProductAddon, onUpdateProductAddon, onRemoveProductAddon, }) {
   return (
@@ -34,7 +35,7 @@ function CustomerProductsEditor({ productRows, productOptions, loadingProducts, 
                 <select
                   value={row.product_id || ""}
                   onChange={(event) => onUpdateProductRow(index, "product_id", event.target.value)}
-                  className="col-span-12 rounded border border-gray-50 bg-gray-100 px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-100 md:col-span-4"
+                  className={`${getInputClasses()} col-span-12 md:col-span-4`}
                 >
                   <option value="">{loadingProducts ? "Loading products..." : "Select product"}</option>
                   {productOptions.map((product) => (
@@ -47,14 +48,14 @@ function CustomerProductsEditor({ productRows, productOptions, loadingProducts, 
                   value={row.serial_number || ""}
                   onChange={(event) => onUpdateProductRow(index, "serial_number", event.target.value)}
                   placeholder="Serial number"
-                  className="col-span-10 rounded border border-gray-50 bg-gray-100 px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-100 md:col-span-3"
+                  className={`${getInputClasses()} col-span-10 md:col-span-3`}
                 />
                 <input
                   type="date"
                   value={row.expiry_date || ""}
                   onChange={(event) => onUpdateProductRow(index, "expiry_date", event.target.value)}
                   placeholder="Expiry Date"
-                  className="col-span-10 rounded border border-gray-50 bg-gray-100 px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-100 md:col-span-3"
+                  className={`${getInputClasses()} col-span-10 md:col-span-3`}
                 />
                 <button
                   type="button"
@@ -88,7 +89,7 @@ function CustomerProductsEditor({ productRows, productOptions, loadingProducts, 
                           value={addon}
                           onChange={(event) => onUpdateProductAddon(index, addonIndex, event.target.value)}
                           placeholder="Add-on name"
-                          className="col-span-10 rounded border border-gray-50 bg-gray-100 px-3 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-100 md:col-span-11"
+                          className={`${getInputClasses()} col-span-10 md:col-span-11`}
                         />
                         <button
                           type="button"

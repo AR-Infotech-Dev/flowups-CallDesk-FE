@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { ArrowDown, ArrowUp, ChevronsUpDown, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 
 function getSafeWidth(value, fallback = 80) {
   const numberValue = Number(value);
@@ -13,7 +13,6 @@ function TableHeader({
   onSortChange,
   allRowsSelected = false,
   onToggleAllRows,
-  setIsColumnMenuOpen
 }) {
   const resizeStateRef = useRef(null);
 
@@ -111,22 +110,7 @@ function TableHeader({
             </th>
           );
         })}
-        <th className="table-column-picker-header">
-          <div className="table-column-picker">
-            <button
-              type="button"
-              className="table-column-picker-trigger"
-              onClick={(event) => {
-                event.stopPropagation();
-                setIsColumnMenuOpen((current) => !current);
-              }}
-            >
-              <Plus className={'animate-pulse'} size={10} />
-              {/* <span>Add</span> */}
-            </button>
-
-          </div>
-        </th>
+        <th></th>
       </tr>
     </thead>
   );

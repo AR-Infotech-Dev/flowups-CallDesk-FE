@@ -89,10 +89,12 @@ export const menuMasterSchema = {
   form: {
     initialValues: {
       menu_id: null,
-      module_name: null,
-      menuName: null,
-      module_desc: null,
-      menuLink: null,
+      module_name: "",
+      menu_name: "",
+      module_description: "",
+      menu_link: "",
+      is_parent: false,
+      parent_id: null,
       table_name: null,
       label: null,
       plural_label: null,
@@ -106,6 +108,7 @@ export const menuMasterSchema = {
         fields: [
           {
             name: "module_name",
+            visibleWhen: (values) => !values.is_parent,
             label: "Module Name",
             type: "text",
             placeholder: "Ex: users",
@@ -121,11 +124,21 @@ export const menuMasterSchema = {
             gridSpan: 4,
           },
           {
-            name: "module_desc",
+            name: "module_description",
             label: "Description",
             type: "text",
             gridSpan: 4,
             placeholder: "Enter description",
+          },
+          {
+            name: "is_parent",
+            label: "Parent Menu",
+            type: "radio",
+            gridSpan: 4,
+            options: [
+              { label: "Yes", value: true },
+              { label: "No", value: false },
+            ],
           },
         ],
       },
@@ -134,6 +147,7 @@ export const menuMasterSchema = {
         fields: [
           {
             name: "table_name",
+            visibleWhen: (values) => !values.is_parent,
             label: "Table Name",
             type: "text",
             placeholder: "Ex: admin",
@@ -141,6 +155,7 @@ export const menuMasterSchema = {
           },
           {
             name: "label",
+            visibleWhen: (values) => !values.is_parent,
             label: "Form Label",
             type: "text",
             placeholder: "Ex: User",
@@ -148,6 +163,7 @@ export const menuMasterSchema = {
           },
           {
             name: "plural_label",
+            visibleWhen: (values) => !values.is_parent,
             label: "Plural Label",
             type: "text",
             placeholder: "Ex: Users",
@@ -160,6 +176,7 @@ export const menuMasterSchema = {
         fields: [
           {
             name: "menu_link",
+            visibleWhen: (values) => !values.is_parent,
             label: "Menu Link",
             type: "text",
             placeholder: "Ex: users",
@@ -218,10 +235,16 @@ export const menuMasterSchema = {
   //   table_name: z.string().min(1, "Table name is required"),
   // }),
   validationSchema: z.object({
-    module_name: z.string().nullable().transform(v => v ?? "").refine(v => v.trim() !== "", { message: "Module name is required" }),
-    menu_name: z.string().nullable().transform(v => v ?? "").refine(v => v.trim() !== "", { message: "Menu name is required" }),
-    menu_link: z.string().nullable().transform(v => v ?? "").refine(v => v.trim() !== "", { message: "Menu link is required" }),
-    table_name: z.string().nullable().transform(v => v ?? "").refine(v => v.trim() !== "", { message: "Table name is required" }),
+    is_parent: z.boolean().default(false),
+    menu_name: z.string().trim().min(1, "Menu name is required"),
+    module_name: z.string().nullish(),
+    menu_link: z.string().nullish(),
+    table_name: z.string().nullish(),
+  }).superRefine((data, context) => {
+    if (data.is_parent) return;
+    for (const [field, label] of [["module_name", "Module name"], ["menu_link", "Menu link"], ["table_name", "Table name"]]) {
+      if (!data[field]?.trim()) context.addIssue({ code: "custom", path: [field], message: `${label} is required` });
+    }
   })
 };
 

@@ -7,6 +7,7 @@ import { customerModuleSchema } from "../data/module.schema";
 import { useCustomerForm } from "../hooks/useCustomerForm";
 import CustomerContactsEditor from "./CustomerContactsEditor";
 import CustomerProductsEditor from "./CustomerProductsEditor";
+import CustomerFlyoutIllustration from "./CustomerFlyoutIllustration";
 
 const EMPTY_INITIAL_VALUES = {};
 
@@ -48,7 +49,8 @@ function CustomerForm({ isOpen, onClose, selectedCustomer, initialValues = EMPTY
       isOpen={isOpen}
       onClose={handleClose}
       title={selectedCustomer ? "Edit Customer" : "Create Customer"}
-      panelClassName="!w-[640px] max-w-full"
+      panelClassName="customer-illustrated-flyout"
+      illustration={<CustomerFlyoutIllustration />}
       closeButton={
         <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
           <X size={18} />
@@ -62,7 +64,7 @@ function CustomerForm({ isOpen, onClose, selectedCustomer, initialValues = EMPTY
           <ActionButton
             className={loading ? "bg-purple-200 cursor-not-allowed" : ""}
             disabled={loading || fetchingCustomer}
-            variant="flyoutSecondary"
+            variant="flyoutPrimary"
             onClick={handleSave}
           >
             {loading || fetchingCustomer ? <Spinner /> : null} Save
