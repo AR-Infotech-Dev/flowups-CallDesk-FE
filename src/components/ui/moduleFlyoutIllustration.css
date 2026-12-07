@@ -1,0 +1,113 @@
+.flyout-panel.module-illustrated-flyout {
+  width: min(1055px, 100%);
+}
+
+.flyout-panel.module-illustrated-compact {
+  width: min(760px, 100%);
+}
+
+.flyout-panel.module-illustrated-standard {
+  width: min(860px, 100%);
+}
+
+.flyout-panel.module-illustrated-wide {
+  width: min(940px, 100%);
+}
+
+.flyout-panel.module-illustrated-access {
+  width: min(620px, 100%);
+}
+
+.flyout-panel.module-illustrated-ticket {
+  width: min(1120px, 100%);
+}
+
+.module-flyout-illustration {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 18px;
+  background: linear-gradient(160deg, #eff6ff, #f8fbff 65%, #e0edff);
+}
+
+.module-illustration-eyebrow {
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.module-flyout-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+}
+
+.module-illustration-copy h3 {
+  margin: 0 0 10px;
+  color: #1e3a8a;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.module-illustration-copy p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.module-illustration-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.module-illustration-caption span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+
+@media (max-width: 900px) {
+  .module-flyout-illustration {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 8px 14px;
+  }
+
+  .module-illustration-eyebrow,
+  .module-illustration-caption {
+    display: none;
+  }
+
+  .module-flyout-illustration img {
+    flex: 0 0 64px;
+    width: 64px;
+    margin: 0;
+  }
+
+  .module-illustration-copy h3 {
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .module-illustration-copy h3 br {
+    display: none;
+  }
+
+  .module-illustration-copy p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
